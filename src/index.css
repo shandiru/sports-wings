@@ -115,3 +115,19 @@
 .home-kits { background:var(--brand-2); }.kits-grid { display:grid; grid-template-columns:1fr 1fr; gap:10%; align-items:center; }.kits-grid h2 { margin:20px 0 30px; }.kits-grid>div:first-child>p:not(.home-kicker) { max-width:390px; line-height:1.7; margin-bottom:30px; }.kit-sheet { background:var(--paper); padding:clamp(25px,4vw,55px); clip-path:polygon(0 0,92% 0,100% 8%,100% 100%,0 100%); }.sheet-title { display:flex; justify-content:space-between; font-size:.68rem; font-weight:700; padding-bottom:28px; border-bottom:2px solid var(--ink); }.kit-sheet h3 { font-size:2.5rem; margin:35px 0 20px; }.kit-sheet li { border-bottom:1px solid var(--line); padding:16px 0; display:flex; gap:24px; }.kit-sheet li span { font-weight:700; color:#79500a; }.kit-sheet>p { font-size:.85rem; color:var(--muted); margin-top:25px; }
 .home-visit { background:var(--ink); color:white; }.visit-grid { display:grid; grid-template-columns:7fr 5fr; gap:10%; align-items:end; }.visit-grid h2 { margin-top:25px; }.visit-details { border-top:1px solid #777; padding-top:25px; }.visit-details>p { line-height:1.7; }.visit-note { color:#ccc; margin:20px 0 30px; }.home-visit .home-button { background:var(--brand-2); color:#000; }
 @media(max-width:767px) { .home-wrap { width:calc(100% - 40px); }.shop-hero { padding-top:145px; }.hero-grid { grid-template-columns:1fr; gap:0; min-height:0; }.hero-words h1 { font-size:clamp(5rem,19vw,8rem); margin:25px 0; }.hero-tag { width:82%; margin:0 0 45px auto; padding:22px; }.hero-foot { font-size:.7rem; }.home-heading { display:block; }.home-heading>p { margin-top:22px; }.sport-layout { grid-template-columns:repeat(2,1fr); grid-auto-rows:190px; }.sport-cricket { grid-row:span 2; }.sport-team-kits { grid-column:span 2; }.sport-copy { left:15px; bottom:15px; }.sport-copy p { font-size:.7rem; }.gear-item { flex-basis:75%; }.kits-grid,.visit-grid { grid-template-columns:1fr; gap:45px; }.home-statement p { font-size:clamp(3rem,12vw,5rem); } }
+/* Real photography, with a single contrast treatment. */
+.editorial-photo { display:block; width:100%; height:100%; object-fit:cover; filter:contrast(1.06) saturate(.8); }
+.hero-photo { height:610px; overflow:hidden; background:#171717; }
+.hero-photo img { object-position:center 45%; }
+.sport-art::after { content:''; position:absolute; inset:0; background:linear-gradient(transparent 35%,rgba(0,0,0,.8)); pointer-events:none; }
+.sport-copy,.sport-mark { color:white; text-shadow:0 1px 3px #000; }
+.sport-art .editorial-photo { height:100%; }
+.gear-image { height:360px; }
+.bat-help { background:#fff; color:#0a0a0a; }
+.bat-help-grid { display:grid; grid-template-columns:1fr 1fr; align-items:center; gap:10%; }
+.bat-help-grid h2 { margin-bottom:30px; }
+.bat-help-grid p { max-width:430px; line-height:1.7; margin-bottom:25px; }
+.bat-help-grid img { aspect-ratio:4/3; }
+.home-statement { min-height:85vh; display:flex; align-items:center; }
+@media(max-width:767px) { .hero-photo { height:420px; margin-bottom:40px; }.gear-image { height:300px; }.bat-help-grid { grid-template-columns:1fr; gap:40px; }.home-statement { min-height:50vh; } }
+.home-kits { position:relative; isolation:isolate; }.kits-background { position:absolute; inset:0; z-index:-1; opacity:.18; }.kits-grid { position:relative; }

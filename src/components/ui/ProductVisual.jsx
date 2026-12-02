@@ -20,8 +20,9 @@ const shapes = {
  * @param {{product?:{visual:string,images?:string[],name:string}, type?:string, src?:string, className?:string, preserveImage?:boolean}} props
  */
 export default function ProductVisual({ product, type, src, className = '', preserveImage = false }) {
-  const photo = src ?? product?.images?.[0];
-  const equipmentPhoto = photo && !photo.startsWith('https://images.unsplash.com/');
+  const local = { bat: 'bat', ball: 'ball', helmet: 'helmet', pads: 'pads', football: 'football', racket: 'badminton', dumbbell: 'fitness', shoe: 'footwear', jersey: 'kits' };
+  const photo = src ?? (local[product?.visual ?? type] ? `${import.meta.env.BASE_URL}images/${local[product?.visual ?? type]}-800.webp` : undefined);
+  const equipmentPhoto = false;
   const [loadedPhoto, setLoadedPhoto] = useState(null);
   const [failedPhoto, setFailedPhoto] = useState(null);
   return (
@@ -30,7 +31,7 @@ export default function ProductVisual({ product, type, src, className = '', pres
         {shapes[product?.visual ?? type] ?? shapes.ball}
       </svg>
       {photo && failedPhoto !== photo && (
-        <img key={photo} src={photo} alt="" loading="lazy" decoding="async" onLoad={() => setLoadedPhoto(photo)} onError={() => setFailedPhoto(photo)}
+        <img key={photo} src={photo} alt="" width="800" height="800" loading="lazy" decoding="async" onLoad={() => setLoadedPhoto(photo)} onError={() => setFailedPhoto(photo)}
           className={`absolute inset-0 h-full w-full ${equipmentPhoto ? 'bg-bone object-contain p-6' : preserveImage ? 'object-contain' : 'object-cover'} ${preserveImage ? 'opacity-100' : `transition-opacity duration-700 ${loadedPhoto === photo ? 'opacity-100' : 'opacity-0'}`}`} />
       )}
     </div>

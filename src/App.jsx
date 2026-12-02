@@ -46,13 +46,14 @@ export default function App() {
   return (
     <HashRouter>
       <CartProvider>
-        <>
+        <SmoothScroll>
           <a href="#main-content" className="skip-link">Skip to content</a>
+          <ScrollProgress />
           <Header />
           <AnimatedRoutes />
           <Footer />
           <CartDrawer />
-        </>
+        </SmoothScroll>
       </CartProvider>
     </HashRouter>
   );
