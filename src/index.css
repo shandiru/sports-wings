@@ -18,11 +18,19 @@
 .home-section{padding-block:clamp(64px,7.5vw,110px)}
 .shop-hero{padding-top:96px}
 .home-statement{min-height:58vh;padding-block:clamp(72px,8vw,116px)}
-.ball-scene{position:fixed;inset:0;z-index:3;overflow:hidden;pointer-events:none}
-.ball-poster{width:min(42vw,440px);left:73%;top:49%;opacity:.78}
-.hero-photo{opacity:.16}
-.ball-canvas{position:absolute;inset:0;opacity:.94}
-.home-wrap{position:relative;z-index:2}
+.ball-scene{position:fixed;inset:0;width:100vw;height:100svh;z-index:1;overflow:hidden;pointer-events:none;opacity:1;transition:opacity .25s ease}
+.ball-scene[data-scene="off"]{opacity:0}
+.ball-poster{width:min(38vw,410px);left:73%;top:49%;opacity:.92}
+.ball-scene.has-webgl .ball-poster{opacity:0}
+.ball-poster[data-scene="bat"]{width:min(14vw,150px);height:min(70svh,410px);aspect-ratio:auto;left:73%;top:50%;border-radius:18% 18% 9% 9% / 12% 12% 5% 5%;background:linear-gradient(90deg,color-mix(in srgb,var(--c-gold) 80%,var(--c-black)),var(--c-gold) 30%,var(--c-yellow) 52%,var(--c-gold) 68%,color-mix(in srgb,var(--c-gold) 80%,var(--c-black)));}
+.ball-poster[data-scene="bat"]:before{inset:0 30% 75%;border:0;border-radius:12px;background:repeating-linear-gradient(0deg,var(--c-black) 0 3px,var(--c-gold) 3px 9px);transform:none}
+.ball-canvas{position:absolute;inset:0;width:100%;height:100%;opacity:1}
+.ball-canvas canvas{display:block;width:100%;height:100%;max-width:none;transform:none}
+.home-section>.home-wrap{position:relative;z-index:2}
+.shop-hero>.home-wrap{z-index:auto}
+.hero-stage{isolation:auto}
+.hero-photo{z-index:0;opacity:.16}
+.scene-frame,.hero-index{z-index:2}
 .shop-home>section.shop-hero,.shop-home>section.home-statement,.shop-home>section.home-kits,.shop-home>section.home-visit{background-color:transparent}
 .shop-hero:before,.home-visit:before{content:'';position:absolute;inset:0;z-index:-1;background:var(--c-black)}
 .home-statement{background:var(--c-gold)!important}
@@ -49,6 +57,18 @@
 .bat-guide-list p{margin:0;max-width:60ch;font-size:.88rem;line-height:1.5}
 .home-button:focus-visible,.home-text-link:focus-visible,.gear-rail:focus-visible,.rail-controls button:focus-visible{outline:2px solid var(--c-yellow);outline-offset:4px}
 @media(max-width:767px){
- .home-section{padding-block:64px}.shop-hero{padding-top:116px}.home-statement{min-height:0;padding-block:72px}.ball-poster{width:min(68vw,350px);left:70%;top:77%;opacity:.48}.hero-photo{opacity:.09}.sport-layout{grid-auto-rows:clamp(165px,47vw,195px)}.sport-team-kits{grid-column:span 1}.sport-copy p{max-width:23ch}.gear-item{flex-basis:78%;min-width:0}.rail-controls{margin-top:0}.rail-controls>span{font-size:.58rem}.bat-guide-list article{padding:15px 0}
+ .home-section{padding-block:64px}.shop-hero{padding-top:116px}.home-statement{min-height:0;padding-block:72px}.ball-poster{width:min(68vw,350px);left:70%;top:77%;opacity:.92}.ball-poster[data-scene="bat"]{width:28vw;height:50svh;left:72%;top:54%}.hero-photo{opacity:.09}.sport-layout{grid-auto-rows:clamp(165px,47vw,195px)}.sport-team-kits{grid-column:span 1}.sport-copy p{max-width:23ch}.gear-item{flex-basis:78%;min-width:0}.rail-controls{margin-top:0}.rail-controls>span{font-size:.58rem}.bat-guide-list article{padding:15px 0}
 }
 @media(min-width:768px) and (max-width:1023px){.sport-team-kits{grid-column:span 2}.ball-poster{left:72%;width:38vw}}
+.home-statement{background:var(--c-black)!important;color:var(--c-yellow)}
+.home-statement .home-kicker{color:var(--c-gold)}
+.home-statement h2{color:var(--c-gold)}
+.home-statement h2 span{color:var(--c-yellow)}
+.bat-help-grid .home-kicker,.bat-guide-list article>span,.kit-sheet li span{color:var(--c-black)}
+.sport-team-kits{grid-column:span 3}
+.home-kicker{font-size:.75rem}
+.hero-line{display:block;overflow:hidden;padding-bottom:.035em}
+.hero-line>span{display:block}
+@media(min-width:1024px){.gear-item{flex:0 0 34%;min-width:280px}.gear-rail{overflow:visible;scroll-snap-type:none;cursor:default}.gear-rail:active{cursor:default}}
+.tile-top,.hero-index,.hero-foot,.rail-controls,.sheet-title,.visit-tail{font-size:.72rem}
+@media(max-width:767px){.sport-team-kits{grid-column:span 1}.tile-top,.hero-foot,.sheet-title,.visit-tail{font-size:.7rem}.ball-poster[data-scene="bat"]{top:50%}}

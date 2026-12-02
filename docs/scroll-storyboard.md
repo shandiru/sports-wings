@@ -1,15 +1,15 @@
 # Sports Wings scroll storyboard
 
-The page uses native document flow. The 3D canvas is mounted once, stays fixed behind the content, and renders only while the hero, statement, or bat feature is near the viewport. Reduced-motion and low-capability devices keep the CSS poster without loading Three.js.
+The home page keeps one set of content in native document flow. A viewport-sized, pointer-transparent Three.js layer sits behind it and only renders while the hero, statement, or bat-fit section crosses the viewport center. The first paint uses a CSS poster; reduced-motion, low-capability devices, and WebGL failures retain that fallback.
 
-| Scene | Scroll range | Camera and object | Text and image | Transition |
-| --- | --- | --- | --- | --- |
-| 01 - The crease | Hero entry to hero exit | Textured ball turns slowly and follows restrained pointer movement. | Headline, lede and actions reveal on entry. Source photography uses the same grayscale treatment. | Hero image scales subtly while scrolling. |
-| 02 - The statement | Statement section, pinned on wide fine-pointer screens | Ball grows during the statement; phone and reduced-motion layouts stay in document flow. | One heading and one copy instance remain in the DOM. | GSAP context and ScrollTrigger pin revert on route cleanup. |
-| 03 - The shelf | Category grid | Canvas pauses outside its active sections. | Seven category links reflow from a four-column desktop grid to two columns on mobile. | Gold tint and dark overlay keep text readable over source photography. |
-| 04 - Cricket shelf | Horizontal rail | Canvas remains paused. | Four category cards use native scroll snap, arrow buttons, keyboard arrows, vertical-wheel conversion and mouse drag. Touch swipe and trackpad scrolling remain native. A progress rule tracks position. | Arrow state tracks the rail edges. |
-| 05 - Bat fit | Bat feature section | The same canvas changes from ball to a procedural bat with textured blade and wrapped grip. | Willow grade, weight, pick-up and handle guidance appears in the existing guide. | Object settles as the page moves to the team-kit chapter. |
-| 06 - Team kits | Enquiry panel | Canvas pauses. | The panel explains custom team-kit enquiries without adding unsupported prices or order terms. | CTA leads to the existing team-kit route. |
-| 07 - Store | Final chapter | Canvas pauses outside its active sections. | Colombo location and the existing map search close the page. | Mobile quick links offer shopping and directions. |
+| Chapter | Scroll behavior | Scene and content | Exit |
+| --- | --- | --- | --- |
+| 01 · The crease | Hero stays in normal flow. Headline, lede, and actions enter once; photo has restrained parallax. | Procedural leather cricket ball with curved seam and raised stitches. It rises slightly through the hero and follows a small pointer drift. | Scene fades after the viewport center leaves the hero. |
+| 02 · The statement | On wide fine-pointer screens the statement pins briefly; elsewhere it stays in normal flow. | One statement heading transitions from gold to yellow on black. The ball moves right and grows gently through the chapter. | ScrollTrigger pin and scoped animation context revert on route cleanup. |
+| 03 · Find your game | Seven category cards reveal in the existing grid. Four columns on desktop, two on tablet, and two on mobile with the team-kit tile returning to one cell on small screens. | Source photography receives a grayscale and gold treatment; links remain readable above the scene layer. | Native page scroll continues. |
+| 04 · Cricket shelf | Wide desktop uses a pinned horizontal rail driven by vertical scroll. Narrow layouts keep native horizontal scroll and snap. | Four real category links support arrows, keyboard arrows, vertical-wheel conversion, mouse drag, touch swipe, and a progress rule. | Pin and velocity skew are removed with the GSAP context. |
+| 05 · Bat fit | Normal document flow. | The scene swaps to a procedural willow bat with grain, blade spine, and wrapped grip; existing bat guidance appears alongside it. | Scene fades when the viewport center leaves the feature. |
+| 06 · Team kits | Normal document flow. | Existing custom-order information links to the team-kit enquiry route. No prices or unsupported order terms are introduced. | Continue to store details. |
+| 07 · Store | Final chapter and footer remain in normal flow. | Colombo location and the existing map search close the page. Mobile quick links provide shopping and directions. | End of home page. |
 
-Entrance and parallax effects are limited to no-preference motion. Native scrolling remains available; the wide-screen statement pin is released on cleanup. The original route structure, catalogue and verified location detail are retained.
+All scene changes derive from section position, and resize handling keeps the camera aspect matched to the viewport. Canvas dimensions follow the viewport rather than an individual section. Animation contexts, listeners, renderer resources, and ScrollTrigger pins are cleaned up on unmount. Reduced-motion users skip the animated scene and scroll effects.
