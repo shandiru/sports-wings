@@ -37,6 +37,7 @@ export default function Shop({ lockedCategory }) {
       <Container>
         <Breadcrumbs trail={[{ label: 'Home', to: '/' }, { label: cat ? cat.name : 'Shop' }]} />
         <h1 className="h-section text-white">{cat ? cat.name : q ? `Results for "${q}"` : 'The whole shop'}</h1>
+        <p className="mt-3 text-ash-light">This example catalogue is awaiting confirmation. Product names and availability may change.</p>
         {cat && <p className="mt-3 text-ash">{cat.blurb}</p>}
         <div className="my-10 flex flex-col gap-6 border-y border-ash-dark py-6 lg:flex-row lg:items-end lg:justify-between">
           <div className="flex-1"><ShopFilters {...f} lockSport={Boolean(cat)} onChange={set} /></div>

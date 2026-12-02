@@ -13,13 +13,10 @@ export default function Contact() {
       <Container className="grid gap-16 lg:grid-cols-12">
         <div className="lg:col-span-5">
           <h1 className="h-section text-white">Talk to the pro desk</h1>
-          <address className="mt-8 space-y-1 not-italic text-ash-light">
-            {site.address.map((l) => <p key={l}>{l}</p>)}
-            <p className="pt-3">{site.phone}</p><p>{site.email}</p>
-          </address>
-          <div className="mt-8 text-ash">{site.hours.map(([d, h]) => <p key={d}>{d}: {h}</p>)}</div>
+          <address className="mt-8 space-y-1 not-italic text-ash-light">Sports Wings Private Limited<br />Colombo, Sri Lanka</address>
+          <p className="mt-8 text-ash-light">The street address, opening hours and contact details are being confirmed.</p>
         </div>
-        <div className="lg:col-span-7"><EnquiryForm subject="Website enquiry" fields={fields} /></div>
+        <div className="lg:col-span-7"><p className="text-ash-light">Enquiries will be available when the store’s contact details are confirmed.</p></div>
       </Container>
     </main>
   );

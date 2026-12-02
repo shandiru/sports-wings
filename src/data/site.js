@@ -3,7 +3,7 @@ export const site = {
   name: 'Sports Wings Private Limited',
   short: 'Sports Wings',
   currency: 'Rs.',
-  placeholderPhotos: true, // online stock photos until real photos exist. Set false to show illustrations only.
+  placeholderPhotos: false, // Use illustrations until product photography is verified.
   whatsapp: '94770000000', // international format, no plus sign
   phone: '+94 77 000 0000',
   email: 'hello@sportswings.lk',

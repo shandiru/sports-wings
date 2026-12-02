@@ -17,10 +17,9 @@ export default function TeamKits() {
       <Container className="grid gap-16 lg:grid-cols-12">
         <div className="lg:col-span-6">
           <h1 className="h-section text-white">Kits for clubs and schools</h1>
-          <p className="prose-line mt-6 text-ash">Tell us your numbers and colours. We reply with a quote and a mock-up. Sample prices below.</p>
-          <div className="mt-10"><KitTable /></div>
+          <p className="prose-line mt-6 text-ash">Prepare your team name, colours, crest, sizes, quantity and deadline for a kit enquiry.</p>
         </div>
-        <div className="lg:col-span-6"><h2 className="mb-6 text-2xl text-white">Ask for a quote</h2><EnquiryForm subject="Team kit enquiry" fields={fields} /></div>
+        <div className="lg:col-span-6"><h2 className="mb-6 text-2xl text-white">Ask for a quote</h2><p className="text-ash-light">Contact details are being confirmed. Enquiries will be available once they are verified.</p></div>
       </Container>
     </main>
   );

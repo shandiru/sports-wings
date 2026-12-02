@@ -22,7 +22,7 @@ export default function Product() {
           <Breadcrumbs trail={[{ label: 'Home', to: '/' }, { label: 'Shop', to: '/shop' }, { label: p.name }]} />
           <div className="grid gap-12 lg:grid-cols-2 lg:gap-20">
             <Gallery product={p} />
-            <div><ProductInfo key={p.id} product={p} /><div className="mt-12"><h2 className="mb-2 text-2xl text-white">Specifications</h2><SpecTable specs={p.specs} /></div></div>
+            <div><ProductInfo key={p.id} product={p} /></div>
           </div>
         </Container>
       </main>

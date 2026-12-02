@@ -16,7 +16,7 @@ export default function CartItem({ line }) {
         <p className="text-[0.875rem] text-ash">{p.brand}</p>
         <p className="font-semibold text-white">{p.name}</p>
         {size && <p className="text-[0.875rem] text-ash">{size}</p>}
-        <p className="mt-1 text-ash-light">{money(unitPrice(p) * qty)}</p>
+        <p className="mt-1 text-ash-light">Availability to be confirmed</p>
         <div className="mt-auto flex items-center">
           <button className={btn} aria-label="Decrease quantity" onClick={() => setQty(p.id, size, qty - 1)}><Minus size={18} strokeWidth={1.5} /></button>
           <span className="w-8 text-center" aria-live="polite">{qty}</span>

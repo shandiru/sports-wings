@@ -26,20 +26,13 @@ export default function Footer() {
           </nav>
         ))}
         <div className="md:col-span-5">
-          <h2 className="mb-2 text-base font-semibold text-white">New stock, now and then</h2>
-          <p className="mb-4 text-ash">One short email when new bats and rackets arrive.</p>
-          <form onSubmit={subscribe} className="flex flex-col gap-3 sm:flex-row">
-            <input name="email" type="email" required placeholder="Your email" aria-label="Email address" className="field" />
-            <Button variant="gold" arrow={false} type="submit">Join</Button>
-          </form>
-          <div className="mt-6 flex gap-1">{social.map(([Icon, k]) => (
-            <a key={k} href={site.social[k]} target="_blank" rel="noreferrer" aria-label={k} className="flex h-11 w-11 items-center justify-center text-ash hover:text-gold-light"><Icon size={22} strokeWidth={1.5} /></a>
-          ))}</div>
+          <h2 className="mb-2 text-base font-semibold text-white">Sports Wings, Colombo</h2>
+          <p className="mb-4 text-ash">Store contact details are being confirmed.</p>
         </div>
       </Container>
       <Container className="mt-16 flex flex-col justify-between gap-2 border-t border-ash-dark pt-6 text-[0.875rem] text-ash sm:flex-row">
         <span className="font-brand tracking-wide text-ash-light">Sports Wings Private Limited</span>
-        <span>Colombo, Sri Lanka. Prices shown are in Sri Lankan rupees.</span>
+        <span>Colombo, Sri Lanka.</span>
       </Container>
     </footer>
   );

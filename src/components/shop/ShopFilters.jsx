@@ -21,7 +21,6 @@ export default function ShopFilters({ sport, brand, price, onChange, lockSport }
     <div className="grid gap-4 sm:grid-cols-3">
       {!lockSport && sel('Sport', 'sport', sport, [<option key="all" value="all">All sports</option>, ...categories.filter((c) => !c.href).map((c) => <option key={c.id} value={c.id}>{c.name}</option>)])}
       {sel('Brand', 'brand', brand, [<option key="all" value="all">All brands</option>, ...brands.map((b) => <option key={b} value={b}>{b}</option>)])}
-      {sel('Price', 'price', price, priceBands.map((b) => <option key={b.id} value={b.id}>{b.label}</option>))}
     </div>
   );
 }
