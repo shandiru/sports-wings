@@ -47,6 +47,7 @@ export default function App() {
     <HashRouter>
       <CartProvider>
         <SmoothScroll>
+          <a href="#main-content" className="skip-link">Skip to content</a>
           <Intro />
           <ScrollProgress />
           <Header />
