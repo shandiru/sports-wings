@@ -17,7 +17,7 @@ export default function Product() {
   if (!p) return <NotFound />;
   return (
     <>
-      <main className="bg-black pb-24 pt-44">
+      <main id="main-content" className="bg-black pb-24 pt-44">
         <Container>
           <Breadcrumbs trail={[{ label: 'Home', to: '/' }, { label: 'Shop', to: '/shop' }, { label: p.name }]} />
           <div className="grid gap-12 lg:grid-cols-2 lg:gap-20">

@@ -1,16 +1,16 @@
-// Site-wide settings. PLACEHOLDERS: replace phone, WhatsApp number, address and hours with real details.
+// Site-wide business details. Only confirmed public details are included.
 export const site = {
   name: 'Sports Wings Private Limited',
   short: 'Sports Wings',
   currency: 'Rs.',
   placeholderPhotos: false, // Use illustrations until product photography is verified.
-  whatsapp: '94770000000', // international format, no plus sign
-  phone: '+94 77 000 0000',
-  email: 'hello@sportswings.lk',
-  address: ['No. 00, Galle Road', 'Colombo 03, Sri Lanka'],
-  hours: [['Monday to Saturday', '9:30 am to 7:00 pm'], ['Sunday', '10:00 am to 4:00 pm']],
+  whatsapp: '',
+  phone: '',
+  email: '',
+  address: ['Colombo, Sri Lanka'],
+  hours: [],
   mapUrl: 'https://www.google.com/maps/search/?api=1&query=Sports+Wings+Colombo',
-  social: { instagram: 'https://instagram.com/', facebook: 'https://facebook.com/', youtube: 'https://youtube.com/' },
+  social: {},
 };
 
 // Sample bulk pricing for clubs and schools (per full kit).

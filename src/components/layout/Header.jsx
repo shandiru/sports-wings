@@ -17,13 +17,11 @@ export default function Header() {
   const [menu, setMenu] = useState(false);
   const [bar, setBar] = useState(true);
   const [search, setSearch] = useState(false);
-  const [theme, setTheme] = useState(() => { try { const saved = localStorage.getItem('sw-theme'); return ['light', 'high-contrast'].includes(saved) ? saved : 'light'; } catch { return 'light'; } });
   const closeMenu = useCallback(() => setMenu(false), []);
   const last = useRef(0);
   const navigate = useNavigate();
   const { count, setOpen } = useCart();
 
-  useEffect(() => { document.documentElement.dataset.theme = theme; try { localStorage.setItem('sw-theme', theme); } catch { /* Storage may be unavailable. */ } }, [theme]);
 
   useEffect(() => {
     const onScroll = () => {
@@ -57,9 +55,6 @@ export default function Header() {
               ))}
             </nav>
             <div className="flex shrink-0 items-center">
-              <select aria-label="Colour theme" className="theme-select" value={theme} onChange={(e) => setTheme(e.target.value)}>
-                <option value="light">Light</option><option value="high-contrast">Contrast</option>
-              </select>
               <button className={iconBtn} aria-label="Search" aria-expanded={search} onClick={() => setSearch((s) => !s)}><Search size={22} strokeWidth={1.5} /></button>
               <button className={`${iconBtn} relative`} aria-label={`Open cart, ${count} items`} onClick={() => setOpen(true)}>
                 <ShoppingBag size={22} strokeWidth={1.5} />

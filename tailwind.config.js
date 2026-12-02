@@ -6,14 +6,14 @@ export default {
   theme: {
     extend: {
       colors: {
-        black: c('black'), 'black-soft': c('black-soft'), charcoal: c('charcoal'),
+        black: c('black'), 'black-soft': c('black-soft'), charcoal: c('charcoal'), white: c('c3-rgb'),
         gold: c('gold'), 'gold-light': c('gold-light'), 'gold-deep': c('gold-deep'),
         ash: c('ash'), 'ash-light': c('ash-light'), 'ash-dark': c('ash-dark'), bone: c('bone'),
       },
       fontFamily: {
-        display: ['Archivo', 'Arial Narrow', 'system-ui', 'sans-serif'],
-        body: ['Manrope', 'system-ui', 'Segoe UI', 'sans-serif'],
-        brand: ['Cinzel', 'Georgia', 'serif'],
+        display: ['Barlow Condensed', 'Impact', 'sans-serif'],
+        body: ['Source Sans 3', 'sans-serif'],
+        brand: ['Barlow Condensed', 'sans-serif'],
       },
       borderRadius: { DEFAULT: '2px', sm: '1px', md: '2px', lg: '2px' },
     },

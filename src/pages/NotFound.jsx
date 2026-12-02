@@ -6,7 +6,7 @@ import Button from '../components/ui/Button.jsx';
 export default function NotFound() {
   usePageTitle('Page not found');
   return (
-    <main className="flex min-h-screen items-center bg-black pt-32">
+    <main id="main-content" className="flex min-h-screen items-center bg-black pt-32">
       <Container>
         <h1 className="h-section text-white">That page is not on the scorecard.</h1>
         <p className="mt-4 text-ash">The link may be old, or the product may have sold out.</p>

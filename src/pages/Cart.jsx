@@ -10,7 +10,7 @@ export default function Cart() {
   const { lines } = useCart();
   usePageTitle('Cart');
   return (
-    <main className="bg-black pb-32 pt-44">
+    <main id="main-content" className="bg-black pb-32 pt-44">
       <Container className="max-w-3xl">
         <h1 className="h-section mb-8 text-white">Your cart</h1>
         {lines.length === 0

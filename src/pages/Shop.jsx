@@ -33,7 +33,7 @@ export default function Shop({ lockedCategory }) {
 
   if (lockedCategory && !cat) return <NotFound />;
   return (
-    <main className="bg-black pb-32 pt-44">
+    <main id="main-content" className="bg-black pb-32 pt-44">
       <Container>
         <Breadcrumbs trail={[{ label: 'Home', to: '/' }, { label: cat ? cat.name : 'Shop' }]} />
         <h1 className="h-section text-white">{cat ? cat.name : q ? `Results for "${q}"` : 'The whole shop'}</h1>
