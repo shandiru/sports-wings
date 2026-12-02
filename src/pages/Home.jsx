@@ -1,36 +1,47 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowDownRight, ArrowRight, MoveUpRight } from 'lucide-react';
 import { categories } from '../data/categories.js';
-import usePageTitle from '../lib/usePageTitle.js';
+import { batGuide, site } from '../data/site.js';
 import { initAnimations } from '../animations.js';
 import BallScene from '../components/home/BallScene.jsx';
 
-const gear = [['bat', 'The bat rack'], ['pads', 'Pads & gloves'], ['helmet', 'Helmets'], ['ball', 'Match balls']];
-const photos = { cricket: 'cricket', football: 'football', badminton: 'badminton', fitness: 'fitness', footwear: 'footwear', apparel: 'kits', 'team-kits': 'kits' };
-const base = import.meta.env.BASE_URL + 'images/';
-function Photo({ name, alt, priority = false }) {
-  return <img className="editorial-photo" src={base + name + '-800.webp'} srcSet={`${base}${name}-800.webp 800w, ${base}${name}-1920.webp 1920w`} sizes="(max-width: 767px) 100vw, 50vw" alt={alt} width="1920" height="1280" loading={priority ? 'eager' : 'lazy'} fetchPriority={priority ? 'high' : undefined} decoding="async" />;
-}
+const photo = (name) => `/images/${name}-800.webp`;
 
 export default function Home() {
-  usePageTitle('');
-  const root = useRef(null);
-  useEffect(() => initAnimations(root.current), []);
-  return <main ref={root} id="main-content" className="shop-home">
-    <section className="shop-hero" aria-labelledby="hero-title">
-      <div className="home-wrap hero-grid">
-        <div className="hero-words"><p className="home-kicker"><span>01 / COLOMBO</span><span>SPORTS WINGS · PRIVATE LIMITED</span></p><h1 id="hero-title">Pick up<br/>and <em>play.</em></h1><p className="hero-lede">A good bat should feel right before it ever meets the ball. Come by for cricket gear, court kit and the rest of your game.</p><div className="home-actions"><Link className="home-button" to="/category/cricket">Find your cricket gear <ArrowRight size={17}/></Link><Link className="home-text-link" to="/contact">Talk to the shop</Link></div></div>
-        <div className="hero-stage"><div className="hero-photo"><Photo name="bat" alt="Cricket bat ready for the crease" priority /></div><div className="scene-frame"><BallScene /></div><span className="hero-index">SW / 01<br/>THE CREASE</span></div>
-      </div>
-      <div className="hero-foot home-wrap"><span>GEAR FOR SCHOOL, CLUB & EVERY GAME BETWEEN</span><a href="#the-shelf">Scroll the shelf <ArrowDownRight size={15}/></a></div>
-    </section>
-    <section className="home-statement" aria-label="Our approach"><div className="home-wrap statement-grid"><p className="home-kicker">THE SPORTS WINGS APPROACH</p><h2>Choose it well.<br/><span>Play it hard.</span></h2><p>Start with what fits your game. We have cricket, football, badminton, fitness gear, footwear and kits for teams.</p></div><div className="crease-line" aria-hidden="true"/></section>
-    <section id="the-shelf" className="home-categories home-section"><div className="home-wrap"><div className="home-heading"><div><p className="home-kicker">02 / THE SHELF</p><h2>What do<br/>you play?</h2></div><p>From the crease to the court. Choose your sport and see what’s in the shop.</p></div><div className="sport-layout">{categories.map((c, i) => <Link key={c.id} to={c.href ?? '/category/' + c.id} className={`sport-tile sport-${c.id}`}><div className="sport-art"><Photo name={photos[c.id]} alt={`${c.name} gear`} /></div><div className="tile-top"><span>0{i + 1} / CATEGORY</span><MoveUpRight size={17}/></div><div className="sport-copy"><h3>{c.name}</h3><p>{c.blurb}</p></div></Link>)}</div></div></section>
-    <section className="home-gear home-section"><div className="home-wrap"><div className="home-heading"><div><p className="home-kicker">03 / THE CRICKET SHELF</p><h2>Set for<br/>the crease.</h2></div><Link className="home-text-link" to="/category/cricket">All cricket gear <ArrowRight size={16}/></Link></div><div className="gear-rail">{gear.map(([type, title], i) => <Link className="gear-item" key={type} to="/category/cricket"><div className="gear-image"><Photo name={type} alt={title} /></div><div className="gear-caption"><span>0{i + 1}</span><h3>{title}</h3><ArrowRight size={17}/></div></Link>)}</div><p className="rail-note">Swipe to see the cricket shelf <span>→</span></p></div></section>
-    <section className="bat-help home-section"><div className="home-wrap bat-help-grid"><div><p className="home-kicker">A NOTE ON PICK-UP</p><h2>Weight is only<br/>half the story.</h2><p>Look for a bat you can lift and swing without your top hand dropping. Size, weight and pick-up all matter.</p><Link className="home-text-link" to="/category/cricket">Browse the bat rack <ArrowRight size={16}/></Link></div><Photo name="cricket" alt="Cricket equipment set beside the pitch" /></div></section>
-    <section className="home-kits home-section"><div className="kits-background"><Photo name="kits" alt="" /></div><div className="home-wrap kits-grid"><div><p className="home-kicker">04 / CLUBS & SCHOOLS</p><h2>Take the field<br/>together.</h2><p>Ordering for a school or club? Send your team name, colours, crest, sizes, quantity and deadline. We’ll talk through the kit.</p><Link className="home-button" to="/team-kits">Plan a team kit <ArrowRight size={17}/></Link></div><div className="kit-sheet"><div className="sheet-title"><span>TEAM KIT ENQUIRY</span><span>SPORTS WINGS / COLOMBO</span></div><h3>Bring us the details.</h3><ol><li><span>01</span> Team or school name</li><li><span>02</span> Colours and crest</li><li><span>03</span> Sizes and quantity</li><li><span>04</span> Your deadline</li></ol><Link to="/team-kits">Start an enquiry <ArrowRight size={16}/></Link></div></div></section>
-    <section className="home-visit home-section"><div className="home-wrap visit-grid"><div><p className="home-kicker">05 / YOUR NEXT STOP</p><h2>See you<br/>at the shop.</h2></div><div className="visit-details"><p>Sports Wings Private Limited<br/>Colombo, Sri Lanka</p><p className="visit-note">Get in touch for store directions and product enquiries.</p><Link className="home-button" to="/contact">Contact the shop <ArrowRight size={17}/></Link></div></div><div className="home-wrap visit-tail"><span>SPORTS WINGS / COLOMBO</span><span>GEAR FOR THE NEXT INNINGS</span></div></section>
-    <nav className="mobile-actions" aria-label="Quick actions"><Link to="/shop">Browse gear</Link><Link to="/team-kits">Team kit enquiry</Link></nav>
+  const page = useRef(null), rail = useRef(null), drag = useRef(null), suppressRailClick = useRef(false);
+  const [railState, setRailState] = useState({ start: true, end: false, progress: 0 });
+  useEffect(() => initAnimations(page.current), []);
+  const updateRail = () => {
+    const el = rail.current;
+    if (el) setRailState({ start: el.scrollLeft <= 2, end: el.scrollLeft + el.clientWidth >= el.scrollWidth - 2, progress: el.scrollWidth > el.clientWidth ? el.scrollLeft / (el.scrollWidth - el.clientWidth) : 0 });
+  };
+  const moveRail = (dir) => rail.current?.scrollBy({ left: dir * (rail.current.clientWidth * .78), behavior: 'smooth' });
+  const handleRailKey = (e) => {
+    if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); moveRail(e.key === 'ArrowRight' ? 1 : -1); }
+  };
+  const handleRailWheel = (e) => { if (Math.abs(e.deltaY) > Math.abs(e.deltaX) && rail.current) { e.preventDefault(); rail.current.scrollBy({ left: e.deltaY, behavior: 'auto' }); } };
+  const startDrag = (e) => { if (e.pointerType === 'mouse' && e.button === 0) { drag.current = { x: e.clientX, left: rail.current.scrollLeft, moved: false }; e.currentTarget.setPointerCapture(e.pointerId); } };
+  const moveDrag = (e) => { if (!drag.current) return; const dx = e.clientX - drag.current.x; if (Math.abs(dx) > 4) drag.current.moved = true; rail.current.scrollLeft = drag.current.left - dx; };
+  return <main id="main-content" className="shop-home" ref={page}>
+    <BallScene />
+    <section className="shop-hero home-section" aria-labelledby="home-title"><div className="home-wrap">
+      <div className="hero-grid"><div className="hero-words"><p className="home-kicker"><span>SPORTS WINGS</span><span>COLOMBO · SRI LANKA</span></p><h1 id="home-title">Pick up<br/><em>and play.</em></h1><p className="hero-lede">The right gear makes every session feel better. Find your sport, get fitted, and get out there.</p><div className="home-actions"><Link className="home-button" to="/shop">Shop the collection <span aria-hidden="true">↗</span></Link><a className="home-text-link" href={site.mapUrl} target="_blank" rel="noreferrer">Find us in Colombo</a></div></div>
+        <div className="hero-stage" aria-hidden="true"><div className="hero-photo"><img className="editorial-photo" src={photo('cricket')} alt="" fetchPriority="high"/></div><div className="scene-frame"/><p className="hero-index">01 / 07<br/>READY WHEN YOU ARE</p></div>
+      </div><div className="hero-foot"><span>BUILT FOR THE NEXT BALL</span><a href="#sports" onClick={e=>{e.preventDefault();document.getElementById('sports')?.scrollIntoView({behavior:'smooth'});}}>Explore the range <span aria-hidden="true">↓</span></a></div>
+    </div></section>
+    <section className="home-statement home-section" aria-labelledby="statement-title"><div className="home-wrap statement-grid"><p className="home-kicker">GOOD GEAR. GOOD GAME.</p><h2 id="statement-title">Choose it well.<br/><span>Play it hard.</span></h2><p>From the first net session to match day, the details matter. We’ll help you find equipment that feels right in your hands.</p></div><div className="crease-line" aria-hidden="true"/></section>
+    <section className="home-section" id="sports"><div className="home-wrap"><div className="home-heading"><div><p className="home-kicker">FIND YOUR GAME</p><h2>Made for<br/>your sport.</h2></div><p>Seven ways to get moving. Start with what you love.</p></div>
+      <div className="sport-layout">{categories.map((c,i)=><Link key={c.id} className={`sport-tile sport-${c.id}`} to={c.href || `/category/${c.id}`}><div className="sport-art"><img className="editorial-photo" src={photo(c.id==='team-kits'?'kits':c.id==='apparel'?'kits':c.id==='cricket'?'cricket':c.id)} alt="" loading="lazy"/></div><div className="tile-top"><span>0{i+1} / 07</span><span aria-hidden="true">↗</span></div><div className="sport-copy"><h3>{c.name}</h3><p>{c.blurb}</p></div></Link>)}</div>
+    </div></section>
+    <section className="home-section"><div className="home-wrap"><div className="home-heading"><div><p className="home-kicker">THE CRICKET SHELF</p><h2>Pick your<br/>weapon.</h2></div><Link className="home-text-link" to="/category/cricket">Shop all cricket gear ↗</Link></div>
+      <div className="rail-controls"><span>01 — 04 / CRICKET ESSENTIALS</span><div><button type="button" aria-label="Scroll cricket categories left" disabled={railState.start} onClick={()=>moveRail(-1)}>←</button><button type="button" aria-label="Scroll cricket categories right" disabled={railState.end} onClick={()=>moveRail(1)}>→</button></div></div>
+      <div className="gear-progress" aria-hidden="true"><span style={{ transform: `scaleX(${Math.max(.08,railState.progress)})` }}/></div>
+      <div className="gear-rail" ref={rail} tabIndex="0" aria-label="Cricket equipment categories" onScroll={updateRail} onKeyDown={handleRailKey} onWheel={handleRailWheel} onPointerDown={startDrag} onPointerMove={moveDrag} onPointerUp={()=>{suppressRailClick.current=Boolean(drag.current?.moved);drag.current=null;}} onPointerCancel={()=>{drag.current=null;}} onClickCapture={e=>{if(suppressRailClick.current){e.preventDefault();suppressRailClick.current=false;}}}>{['bat','pads','helmet','ball'].map((n,i)=><Link className="gear-item" key={n} to="/category/cricket"><div className="gear-image"><img className="editorial-photo" src={photo(n)} alt={`${n} cricket equipment`} loading="lazy"/></div><div className="gear-caption"><span>0{i+1}</span><h3>{({bat:'Bats',pads:'Pads & gloves',helmet:'Helmets',ball:'Cricket balls'})[n]}</h3><span aria-hidden="true">↗</span></div></Link>)}</div>
+      <p className="rail-note">Swipe, scroll, or use the arrows to explore.</p>
+    </div></section>
+    <section className="bat-help home-section"><div className="home-wrap bat-help-grid"><div><p className="home-kicker">A BETTER PICK-UP</p><h2>Weight is only<br/>half the story.</h2><p>Willow, balance and handle shape all change how a bat moves. A few things to check before you choose.</p><Link to="/category/cricket" className="home-text-link">Read the bat guide ↗</Link></div><div className="bat-guide-list">{batGuide.map((item,i)=><article key={item.title}><span>0{i+1}</span><div><h3>{item.title}</h3><p>{item.text}</p></div></article>)}</div></div></section>
+    <section className="home-kits home-section"><div className="kits-background"><img className="editorial-photo" src={photo('kits')} alt="" loading="lazy"/></div><div className="home-wrap kits-grid"><div><p className="home-kicker">FOR CLUBS & SCHOOLS</p><h2>Wear your<br/>colours.</h2><p>Team kits made to order, with room for your colours, crest and squad. Tell us what you need and we’ll help with the next steps.</p><Link className="home-button" to="/team-kits">Explore team kits ↗</Link></div><div className="kit-sheet"><div className="sheet-title"><span>TEAM ORDER</span><span>01 / CUSTOM</span></div><h3>Your team. Your kit.</h3><ol><li><span>01</span> Choose your colours</li><li><span>02</span> Add crest and squad details</li><li><span>03</span> Get in touch to discuss your order</li></ol><Link to="/team-kits">Start a team enquiry ↗</Link></div></div></section>
+    <section className="home-visit home-section"><div className="home-wrap"><div className="visit-grid"><div><p className="home-kicker">COME BY</p><h2>See you<br/>at the shop.</h2></div><div className="visit-details"><p>Find Sports Wings in Colombo. Drop in to explore the range and get help choosing your gear.</p><p className="visit-note">Colombo, Sri Lanka</p><a className="home-button" href={site.mapUrl} target="_blank" rel="noreferrer">Get directions ↗</a></div></div><div className="visit-tail"><span>SPORTS WINGS</span><span>GOOD GEAR. GOOD GAME.</span></div></div></section>
+    <nav className="mobile-actions" aria-label="Quick links"><Link to="/shop">Shop gear</Link><a href={site.mapUrl} target="_blank" rel="noreferrer">Directions</a></nav>
   </main>;
 }

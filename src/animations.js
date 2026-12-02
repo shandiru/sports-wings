@@ -9,15 +9,15 @@ export function initAnimations(root) {
   const media = gsap.matchMedia();
   media.add('(prefers-reduced-motion: no-preference)', () => {
     const ctx = gsap.context(() => {
-      gsap.from('.hero-words h1, .hero-lede, .home-actions', { y: 35, opacity: 0, filter: 'blur(8px)', duration: CONFIG.duration, stagger: CONFIG.stagger, ease: CONFIG.ease });
-      gsap.to('.hero-photo img', { scale: 1.12, filter: 'brightness(0.55)', ease: 'none', scrollTrigger: { trigger: '.shop-hero', start: 'top top', end: 'bottom top', scrub: CONFIG.scrub } });
-      gsap.from('.home-visit h2', { scale: 1.12, opacity: 0, duration: CONFIG.duration, ease: CONFIG.ease, scrollTrigger: { trigger: '.home-visit', start: 'top 80%' } });
+      gsap.from('.hero-words h1, .hero-lede, .home-actions', { y: 28, opacity: 0, duration: CONFIG.duration, stagger: CONFIG.stagger, ease: CONFIG.ease });
+      gsap.to('.hero-photo img', { scale: 1.08, ease: 'none', scrollTrigger: { trigger: '.shop-hero', start: 'top top', end: 'bottom top', scrub: CONFIG.scrub } });
+      gsap.from('.home-visit h2', { y: 32, opacity: 0, duration: CONFIG.duration, ease: CONFIG.ease, scrollTrigger: { trigger: '.home-visit', start: 'top 80%' } });
     }, root);
     return () => ctx.revert();
   });
   media.add('(min-width: 1024px) and (pointer: fine) and (prefers-reduced-motion: no-preference)', () => {
     const ctx = gsap.context(() => {
-      if (CONFIG.pinStatement) gsap.from('.home-statement p', { opacity: .2, scrollTrigger: { trigger: '.home-statement', start: 'top top', end: '+=500', pin: true, scrub: CONFIG.scrub } });
+      if (CONFIG.pinStatement) gsap.from('.home-statement h2', { opacity: .22, yPercent: 8, ease: 'none', scrollTrigger: { trigger: '.home-statement', start: 'top top', end: '+=360', pin: true, scrub: CONFIG.scrub, invalidateOnRefresh: true } });
       if (CONFIG.imageParallax) gsap.utils.toArray('.sport-art img, .gear-image img').forEach(img => gsap.from(img, { scale: 1.15, scrollTrigger: { trigger: img, start: 'top bottom', end: 'bottom top', scrub: CONFIG.scrub } }));
     }, root);
     return () => ctx.revert();

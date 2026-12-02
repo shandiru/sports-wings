@@ -1,15 +1,15 @@
 # Sports Wings scroll storyboard
 
-The motion is progressive enhancement: all sections are in normal document flow, and every link remains reachable without animation.
+The page uses native document flow. The 3D canvas is mounted once, stays fixed behind the content, and renders only while the hero, statement, or bat feature is near the viewport. Reduced-motion and low-capability devices keep the CSS poster without loading Three.js.
 
-| Scene | Scroll range | Camera/object state | Text and image treatment | Transition |
+| Scene | Scroll range | Camera and object | Text and image | Transition |
 | --- | --- | --- | --- | --- |
-| 01 — The crease | 0–1 viewport | Procedural leather ball idles in the hero frame; pointer tilt is subtle. | “Pick up and play.” lands in a short stagger; bat crop sits behind the scene. | Hero photo dims and scales slightly as the page leaves the opening. |
-| 02 — How we choose | 1–2 viewports | Statement panel holds briefly on wide screens; ball rotation follows page progress. | “Choose it well. Play it hard.” crosses from gold surface into the category shelf. | A crease line provides a visual handoff. Pin is disabled on touch and reduced motion. |
-| 03 — The shelf | 2–4 viewports | Ball continues a restrained rotation; scene remains fixed to its hero stage. | Seven sport categories reveal as a photographic grid with numbered labels. | Crop scale and border response on hover only. |
-| 04 — Cricket kit | 4–5 viewports | The ball settles; the viewer's attention moves to the product photographs. | Bat, pads/gloves, helmets, match balls appear in a horizontal, scroll-snap rail. | Native swipe on touch; no horizontal scroll trap. |
-| 05 — Pick-up note | 5–6 viewports | No camera movement. | A light-gold panel gives the existing bat-fit guidance and links to cricket gear. | Full-bleed palette shift leads into team colors. |
-| 06 — Clubs and schools | 6–7 viewports | No camera movement. | Team-kit enquiry details appear beside the kit photo. | Direct route link to the existing team-kit page. |
-| 07 — Visit | Final viewport | Ball rotation slows as overall page progress nears completion. | Colombo location and a contact-page link close the sequence. | The page returns to the map/contact route without fabricated phone or hours. |
+| 01 - The crease | Hero entry to hero exit | Textured ball turns slowly and follows restrained pointer movement. | Headline, lede and actions reveal on entry. Source photography uses the same grayscale treatment. | Hero image scales subtly while scrolling. |
+| 02 - The statement | Statement section, pinned on wide fine-pointer screens | Ball grows during the statement; phone and reduced-motion layouts stay in document flow. | One heading and one copy instance remain in the DOM. | GSAP context and ScrollTrigger pin revert on route cleanup. |
+| 03 - The shelf | Category grid | Canvas pauses outside its active sections. | Seven category links reflow from a four-column desktop grid to two columns on mobile. | Gold tint and dark overlay keep text readable over source photography. |
+| 04 - Cricket shelf | Horizontal rail | Canvas remains paused. | Four category cards use native scroll snap, arrow buttons, keyboard arrows, vertical-wheel conversion and mouse drag. Touch swipe and trackpad scrolling remain native. A progress rule tracks position. | Arrow state tracks the rail edges. |
+| 05 - Bat fit | Bat feature section | The same canvas changes from ball to a procedural bat with textured blade and wrapped grip. | Willow grade, weight, pick-up and handle guidance appears in the existing guide. | Object settles as the page moves to the team-kit chapter. |
+| 06 - Team kits | Enquiry panel | Canvas pauses. | The panel explains custom team-kit enquiries without adding unsupported prices or order terms. | CTA leads to the existing team-kit route. |
+| 07 - Store | Final chapter | Canvas pauses outside its active sections. | Colombo location and the existing map search close the page. | Mobile quick links offer shopping and directions. |
 
-Scroll ranges are proportional scene order, not fixed distances. The design does not snap or lock the user's scroll position. At reduced motion, all scenes remain static and in the same order.
+Entrance and parallax effects are limited to no-preference motion. Native scrolling remains available; the wide-screen statement pin is released on cleanup. The original route structure, catalogue and verified location detail are retained.

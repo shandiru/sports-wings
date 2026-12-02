@@ -6,11 +6,11 @@ The sampled source is `public/brand/original-2.jpg`. Downsampling and counting t
 
 | Token | Hex | RGB | Role |
 | --- | --- | --- | --- |
-| `--c1` | `#000000` | 0, 0, 0 | Main surface, dark text on gold |
-| `--c2` | `#CE964B` | 206, 150, 75 | Structural gold: rules, labels, secondary panels |
-| `--c3` | `#FEDD6C` | 254, 221, 108 | Light gold: primary text on black, highlight moments |
+| `--c-black` | `#000000` | 0, 0, 0 | Main surface, dark text on gold |
+| `--c-gold` | `#CE964B` | 206, 150, 75 | Structural gold: rules, labels, secondary panels |
+| `--c-yellow` | `#FEDD6C` | 254, 221, 108 | Light gold: primary text on black, highlight moments |
 
-Use roughly 60% black, 30% warm gold, 10% light gold. Keep body text on black in `--c3`. Use black text on either gold surface. Do not place `--c2` text on `--c3` or the reverse; that pair does not meet AA. Product photography remains photographic and is subdued with a grayscale/sepia treatment.
+Use roughly 60% black, 30% warm gold, 10% light gold. Keep body text on black in `--c-yellow`. Use black text on either gold surface. Do not place `--c-gold` text on `--c-yellow` or the reverse; that pair does not meet AA. Legacy `--c1`, `--c2`, and `--c3` aliases remain for existing components. Product photography uses a consistent grayscale and gold tint.
 
 ### Contrast (WCAG 2.2)
 
@@ -44,7 +44,7 @@ Ratios use the unmodified source hex values. Body text requires 4.5:1; large tex
 - `--ease-editorial`: cubic-bezier(0.22, 1, 0.36, 1) for entrance and image reveals.
 - `--ease-tactile`: ease-out, 180–260 ms for hover/focus feedback.
 - Scroll smoothing: Lenis is driven by the GSAP ticker once; ScrollTrigger updates on Lenis scroll. Native touch scroll remains enabled.
-- The ball is a single lazy Three.js chunk. It uses analytic lights, a seeded procedural leather texture, a tube seam, and raised stitch geometry. DPR is capped at 1.5; offscreen and hidden-tab renders pause. Reduced-motion, failed WebGL, and low-capability devices keep the CSS poster.
+- The persistent scene is a lazy Three.js chunk. It uses a seeded leather texture, ball seam and stitches, and a procedural bat with a wrapped grip. DPR is capped at 1.35; inactive sections and hidden tabs pause rendering. Reduced-motion, failed WebGL, and low-capability devices keep the CSS poster.
 - Reduced motion disables smooth scrolling and scroll timelines and leaves all text, imagery, and the ball poster visible.
 
 ## Content and conversion rules

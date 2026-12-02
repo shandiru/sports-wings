@@ -1,6 +1,6 @@
 // App shell: providers, persistent chrome, animated routes.
 import { useEffect } from 'react';
-import { HashRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom';
+import { HashRouter, Navigate, Route, Routes, useLocation, useNavigationType } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import { CartProvider } from './context/CartContext.jsx';
 import SmoothScroll from './components/motion/SmoothScroll.jsx';
@@ -21,7 +21,8 @@ import NotFound from './pages/NotFound.jsx';
 
 function AnimatedRoutes() {
   const location = useLocation();
-  useEffect(() => { window.scrollTo(0, 0); }, [location.pathname]);
+  const navigationType = useNavigationType();
+  useEffect(() => { if (navigationType !== 'POP') window.scrollTo(0, 0); }, [location.pathname, navigationType]);
   return (
     <AnimatePresence mode="wait">
       <motion.div key={location.pathname} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.35 }}>
